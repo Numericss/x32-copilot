@@ -1,0 +1,45 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "x32-sim",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "sim"
+      ],
+      "port": 8032
+    },
+    {
+      "name": "x32",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "start"
+      ],
+      "port": 8032
+    },
+    {
+      "name": "x32-test",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "PORT=8033",
+        "npm",
+        "run",
+        "sim"
+      ],
+      "port": 8033
+    },
+    {
+      "name": "x32-local-test",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "PORT=8033",
+        "X32_BACKEND=local",
+        "npm",
+        "run",
+        "sim"
+      ],
+      "port": 8033
+    }
+  ]
+}

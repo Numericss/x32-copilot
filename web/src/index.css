@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* X32 Copilot theme: a dark desk with amber controls. Green, yellow and red
+   are kept for sound levels and states, as on a console. */
+:root {
+  --radius: 0.625rem;
+  --background: #0d0f12;
+  --foreground: #e8eaed;
+  --card: #15181d;
+  --card-foreground: #e8eaed;
+  --popover: #1b1f25;
+  --popover-foreground: #e8eaed;
+  --primary: #f5a524;
+  --primary-foreground: #1a1203;
+  --secondary: #232832;
+  --secondary-foreground: #e8eaed;
+  --muted: #1b1f25;
+  --muted-foreground: #8b939f;
+  --accent: #262c35;
+  --accent-foreground: #e8eaed;
+  --destructive: #ff5d5d;
+  --destructive-foreground: #ffffff;
+  --border: #262b33;
+  --input: #323844;
+  --ring: #f5a524;
+  --success: #35d07f;
+  --warning: #e9c946;
+  --info: #5aa9ff;
+  --panel-2: #1b1f25;
+  --well: #0f1216;
+}
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-panel-2: var(--panel-2);
+  --color-well: var(--well);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 15px;
+    color-scheme: dark;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* A module of the desk: a faint light along its top edge. */
+  .panel {
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: linear-gradient(to bottom, color-mix(in oklab, var(--card), white 2.5%), var(--card) 96px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  }
+  /* Rows that scroll sideways fade out where there is more. */
+  .fade-x {
+    mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 32px), transparent);
+  }
+  .fade-r {
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+  .running-light {
+    background: linear-gradient(to right, transparent, var(--primary), transparent);
+    animation: running-light 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes running-light {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .running-light {
+    width: 100%;
+    animation: none;
+  }
+}

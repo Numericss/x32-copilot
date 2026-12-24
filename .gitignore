@@ -1,0 +1,12 @@
+# Dependencies and builds
+node_modules/
+dist/
+
+# Your own settings and keys. .env.example is the shared template.
+.env
+.env.*
+!.env.example
+
+# System and log files
+.DS_Store
+*.log
